@@ -35,6 +35,11 @@ class CopyChecks(unittest.TestCase):
             "若客户行使解约权，二期项目投产将推迟。该诉讼仍在审理。"
         ), [])
 
+    def test_unresolved_interview_note(self):
+        flagged = self.check_text("上述看法尚无数据印证。")
+        self.assertEqual([m[1] for m in flagged], ["写作痕迹"])
+        self.assertFalse(self.check_text("共同持股本身不足以认定共同控制。该笔诉讼仍在审理。"))
+
     def test_repeated_tail(self):
         found = self.check_text("甲公司已投产。建议关注行业变化趋势。\n乙公司已签约。建议关注行业变化趋势。")
         self.assertIn("重复段尾", [f[1] for f in found])
