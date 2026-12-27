@@ -17,6 +17,7 @@ FILES = (
     "SKILL.md",
     "agents/openai.yaml",
     "assets/data-request.xlsx",
+    "assets/numbers-example.json",
     "assets/request.md",
     "assets/working-papers.md",
     "references/analysis.md",
@@ -28,12 +29,14 @@ FILES = (
     "references/ib-example.md",
     "references/ib.md",
     "references/intake.md",
+    "references/numbers.md",
     "references/report.md",
     "references/review.md",
     "references/sources.md",
     "references/strategy-example.md",
     "references/strategy.md",
     "references/valuation.md",
+    "scripts/check_numbers.py",
     "scripts/review_copy.py",
 )
 
