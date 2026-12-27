@@ -1,4 +1,4 @@
 interface:
-  display_name: "中资投行行业研究"
-  short_description: "识别资料缺口、协商取数范围，撰写有据可查的投行行业研究与项目机会分析"
-  default_prompt: "用 $cn-industry-research 准备一份中资投行内部行业研究报告，先列明还缺的资料，和我商定来源及查询范围。"
+  display_name: "券商行业研究"
+  short_description: "与用户协商取数，拆解景气和盈利，撰写、测算与审阅中文券商研报"
+  default_prompt: "用 $cn-industry-research 和我一起做行业研究。先读已有资料，提出值得检验的判断，再和我商定缺少的底表、来源与查询范围。"
