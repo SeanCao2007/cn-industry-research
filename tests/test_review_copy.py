@@ -1,0 +1,67 @@
+import importlib.util
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills" / "cn-ib-industry-research"
+spec = importlib.util.spec_from_file_location("review_copy", SKILL / "scripts/review_copy.py")
+reviewer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(reviewer)
+
+
+class CopyChecks(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.doc = Path(self.tmp.name) / "report.md"
+
+    def check_text(self, value):
+        self.doc.write_text(value, encoding="utf-8")
+        matches = list(reviewer.review(self.doc))
+        self.assertEqual(value, self.doc.read_text(encoding="utf-8"))
+        return matches
+
+    def test_draft_tokens(self):
+        labels = [k for _, k, _ in self.check_text(
+            "客户进展**待核查**。\n具体以最新公告为准。\n尚未检索到。\n{{项目}}"
+        )]
+        self.assertEqual(["工作批注", "泛化表述", "写作痕迹", "占位符"], labels)
+
+    def test_preserve_material_conditions(self):
+        self.assertEqual(self.check_text(
+            "董事会已通过预案，拟募资不超过 3 亿元。交易尚需股东会审议。"
+            "若客户行使解约权，二期项目投产将推迟。该诉讼仍在审理。"
+        ), [])
+
+    def test_repeated_tail(self):
+        found = self.check_text("甲公司已投产。建议关注行业变化趋势。\n乙公司已签约。建议关注行业变化趋势。")
+        self.assertIn("重复段尾", [f[1] for f in found])
+
+    def test_word_parts(self):
+        p = self.doc.with_suffix(".docx")
+        ns = reviewer.WORD[1:-1]
+        def xml(t):
+            return f'<w:document xmlns:w="{ns}">{t}</w:document>'
+        with ZipFile(p, "w") as f:
+            f.writestr("word/document.xml", xml(
+                "<w:tbl><w:tr><w:tc><w:p><w:r><w:t>待</w:t></w:r>"
+                "<w:r><w:t>核实</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:del/>"))
+            f.writestr("word/comments.xml", xml("<w:comment/>"))
+            f.writestr("word/footnotes.xml", xml("<w:p><w:r><w:t>以公司公告为准</w:t></w:r></w:p>"))
+        result = list(reviewer.review(p))
+        self.assertEqual({k for _, k, _ in result}, {"工作批注","批注","修订","泛化表述"})
+        self.assertTrue(any(loc.startswith("footnotes") for loc, _, _ in result))
+
+    def test_empty_is_not_clean(self):
+        with self.assertRaises(ValueError):
+            self.check_text("  \n")
+
+    def test_example_copy(self):
+        example = (SKILL / "references/example.md").read_text(encoding="utf-8")
+        self.assertEqual(self.check_text(example.split("## 交给业务读者的成稿示例")[1]), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
