@@ -14,6 +14,17 @@
 
 > 用 $cn-industry-research，只看附件，给研究例会写一页调价快评。说清这次变化对不同厂商的毛利影响，什么情况会改变你的判断。
 
+## 先看两篇成稿
+
+| 用途 | 阅读入口 | 重点 |
+|---|---|---|
+| 事件或政策快评 | [研究办法](skills/cn-industry-research/references/event.md) · [平台配送费快评](skills/cn-industry-research/references/event-example.md) | 怎样从条款算出首年增量，识别谁实际承担 |
+| 年度策略与行业深度 | [推导方法](skills/cn-industry-research/references/strategy.md) · [工业泵年度展望](skills/cn-industry-research/references/strategy-example.md) | 怎样将新增、更新、出口和单价传到公司盈利，找到改判条件 |
+| 公司研究和估值 | [经营分析](skills/cn-industry-research/references/analysis.md) · [盈利与估值](skills/cn-industry-research/references/valuation.md) | 怎样区分经营优势、盈利修订、市场预期与估值 |
+| 只想审一篇稿 | [数字复核](skills/cn-industry-research/references/numbers.md) · [交付检查](skills/cn-industry-research/references/review.md) | 怎样定位基期、口径、标题、估值和防御性写法的问题 |
+
+两篇样稿均为虚构教学案例。普通行研不需要借用投行项目线索，也不强制输出证券评级。研究员与 Agent 可以在工作过程中质疑和反驳，最终交给读者的文字要能独立成立。
+
 ## 协作
 
 1. 先读已有材料，找可能推翻主张的证据。Agent 主动索取现成、团队整理或已购数据，提出可选分工。不需要用户先填表。
@@ -27,6 +38,11 @@
 - [首轮沟通单](skills/cn-industry-research/assets/request.md)可以直接改写。[底稿字段](skills/cn-industry-research/assets/working-papers.md)适合轻量项目。Excel 适合跨团队分工，三张表以需求编号衔接。先在项目目录另存副本，按本次课题删减预填。记录“申请查询”不会产生授权。
 - [企业核查](skills/cn-industry-research/references/corporate-checks.md)说明如何记录股权沿革、穿透、处罚和司法事项。[终稿编辑准则](skills/cn-industry-research/references/editorial.md)区分研究过程中的疑问和必须保留的实质风险。
 - 可选文字检查支持 UTF-8 Markdown、纯文本、DOCX。在仓库根目录运行 `python3 skills/cn-industry-research/scripts/review_copy.py "报告.docx"`。它只报告定位线索，不自动改稿，不验证事实。无 Python 环境可按[交付复核](skills/cn-industry-research/references/review.md)人工检查。
+- [数字复核脚本](skills/cn-industry-research/scripts/check_numbers.py)用标准库比对由 Agent 从稿件整理的 JSON 底稿。支持同口径多处数字、合计、量价、同比、占比、百分点和市盈率。自行录入前须先界定同一口径。它不会自动理解附件或抓取行情。在仓库根目录可用教学数据试跑。
+
+```sh
+python3 skills/cn-industry-research/scripts/check_numbers.py skills/cn-industry-research/assets/numbers-example.json
+```
 
 ## 仓库维护
 
@@ -43,4 +59,4 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/package_skill.py
 ```
 
-打包命令生成 `dist/cn-industry-research-v0.2.0.zip`。只打包发布清单中的文件，检查入口、相对链接、资料模板和压缩包内容。可用 `--out-dir` 指定其他输出目录。已存在的同名不同内容文件不会被覆盖。发布前另做[无背景测试](tests/scenarios.md)，用全新会话验证实际研究与沟通行为。
+打包命令生成 `dist/cn-industry-research-v0.2.0.zip`。只打包发布清单中的文件，检查入口、相对链接、资料模板和压缩包内容。可用 `--out-dir` 指定其他输出目录。已存在的同名不同内容文件不会被覆盖。发布前另做[无背景测试](tests/scenarios.md)，用全新会话验证实际研究与沟通行为。见 [v0.2.0 试用与修正记录](tests/v0.2.0.md)及[投行专项回归](tests/banking.md)。
