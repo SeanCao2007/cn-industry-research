@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="288" viewBox="0 0 1200 288" role="img" aria-labelledby="title desc">
+  <title id="title">毛利率提高了 5 个百分点，毛利额为什么没涨？</title>
+  <desc id="desc">澄川冷机虚构案例。二季度设备和服务的毛利分别为 1.80、1.20 亿元，三季度分别为 1.20、1.80 亿元。两季合计均为 3 亿元。</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2="0.5">
+      <stop stop-color="#0f283a"/>
+      <stop offset="1" stop-color="#103947"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="288" rx="16" fill="url(#ink)"/>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <g fill="#91e4d7">
+      <path fill="none" stroke="currentColor" color="#91e4d7" stroke-width="4" d="M46 53h28"/>
+      <text x="90" y="60" font-size="21" font-weight="600" letter-spacing="2">季报点评  /  虚构案例</text>
+    </g>
+    <g font-size="40" font-weight="650">
+      <text x="44" y="129" fill="#ffffff">毛利率提高 5 个百分点</text>
+      <text x="44" y="188" fill="#ffffff">毛利额为什么没涨？</text>
+    </g>
+    <text x="46" y="244" fill="#c2d6db" font-size="22">澄川冷机　·　综合毛利率从 20% 升至 25%</text>
+    <path stroke="#38606c" d="M516 37V251"/>
+    <g fill="#e0edef" font-size="21">
+      <text x="555" y="61" font-weight="600">单季毛利额（亿元）</text>
+      <rect x="840" y="45" width="16" height="16" rx="3" fill="#77dfce"/>
+      <text x="866" y="61">设备</text>
+      <rect x="947" y="45" width="16" height="16" rx="3" fill="#f5c57a"/>
+      <text x="973" y="61">服务</text>
+      <text x="1116" y="61" text-anchor="middle">合计</text>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="600" text-anchor="middle" font-size="28">
+      <g fill="#dcecee">
+        <text x="578" y="131">Q2</text>
+        <text x="578" y="228">Q3</text>
+      </g>
+      <!-- Both quarters total 3.00. The equipment share falls from 60% to 40%. -->
+      <path d="M632 151h252l-84 39H632z" fill="#77dfce" opacity=".105"/>
+      <path d="M884 151h168v39H800z" fill="#f5c57a" opacity=".105"/>
+      <path d="M884 151l-84 39" stroke="#dcecee" stroke-width="1.8" stroke-dasharray="5 5" opacity=".75"/>
+      <path fill="#77dfce" d="M632 93h252v58H632zM632 190h168v58H632z"/>
+      <path fill="#f5c57a" d="M884 93h168v58H884zM800 190h252v58H800z"/>
+      <g fill="#0b2b35">
+        <text x="758" y="131">1.80</text>
+        <text x="968" y="131">1.20</text>
+        <text x="716" y="228">1.20</text>
+        <text x="926" y="228">1.80</text>
+      </g>
+      <g fill="#ffffff">
+        <text x="1116" y="131">3.00</text>
+        <text x="1116" y="228">3.00</text>
+      </g>
+    </g>
+  </g>
+</svg>
