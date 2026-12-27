@@ -89,7 +89,6 @@ python3 skills/cn-industry-research/scripts/check_numbers.py skills/cn-industry-
 |---|---|---|
 | `skills/cn-industry-research/` | 独立运行的入口、指引、模板、界面元数据与可选检查脚本 | 是 |
 | [单文件提示词](prompts/行研报告撰写-skill.md) | 无需安装，供普通聊天模型上传或粘贴 | 单独提供 |
-| [agent.md](agent.md) | 开发约定及逐次 Git 提交规则 | 否 |
 | `readme.md`、`tests/`、`tools/` | 项目说明、测试和打包工具 | 否 |
 
 在仓库根目录使用 Python 3.9 及以上版本，无需联网或安装第三方依赖。
