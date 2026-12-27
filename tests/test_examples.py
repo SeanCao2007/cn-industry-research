@@ -1,0 +1,70 @@
+"""Recompute the fictional reports from their actual Markdown tables."""
+from decimal import Decimal as D
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+REFS = ROOT / "skills" / "cn-industry-research" / "references"
+
+
+def report_rows(filename):
+    rows = {}
+    for line in (REFS / filename).read_text(encoding="utf-8").splitlines():
+        if line.startswith("| "):
+            cells = [item.strip() for item in line.strip("|").split("|")]
+            if cells[0] == "指标" or not re.match(r"^[+−\d.]+%?$", cells[1]):
+                continue
+            def number(raw):
+                raw = raw.partition("（")[0].replace("−", "-")
+                return D(raw.rstrip("%")) / (100 if raw.endswith("%") else 1)
+            rows[cells[0]] = [number(c) for c in cells[1:]]
+    return rows
+
+
+class WorkedReports(unittest.TestCase):
+    def test_full_year_and_first_year(self):
+        table = report_rows("event-example.md")
+        for i, delta in enumerate(table["乙组配送费占商品净额"]):
+            a = 1600 * D(".02")
+            b = 4000 * delta
+            self.assertEqual(a, table["甲组全年等效增量（万元）"][i])
+            self.assertEqual(b, table["乙组全年等效增量（万元）"][i])
+            self.assertEqual(a + b, table["全部样本全年等效增量（万元）"][i])
+            self.assertEqual((a + b) * 9 / 12, table["2027 年执行九个月的增量（万元）"][i])
+        self.assertEqual(table["2027 年执行九个月的增量（万元）"][1] / 8000, D(".0255"))
+
+    def test_market_and_sensitivity(self):
+        table = report_rows("strategy-example.md")
+        for first, renew, home, abroad, total in zip(*[
+            table[k] for k in ["国内新项目", "国内更新", "国内合计", "出口", "合计"]
+        ]):
+            self.assertEqual(first + renew, home)
+            self.assertEqual(home + abroad, total)
+        for i, rate in enumerate(table["到龄设备更换率"]):
+            renew = rate * 70
+            domestic = renew + table["国内新项目"][2]
+            export = table["出口"][2]
+            revenue = domestic * table["国内单价（万元）"][1] + export * table["出口单价（万元）"][1]
+            self.assertEqual(renew, table["国内更新（万台）"][i])
+            self.assertEqual(domestic + export, table["总验收量（万台）"][i])
+            self.assertEqual(revenue, table["销售额（亿元）"][i])
+        self.assertEqual(table["总验收量（万台）"][1], table["合计"][2])
+
+    def test_company_income_earnings_and_valuation(self):
+        t = report_rows("strategy-example.md")
+        for i, price in enumerate([32, 32, D("12.80"), D("12.80")]):
+            volume = [t[region + "销量（万台）"][i] for region in ("国内", "出口")]
+            sales = sum(volume[j] * t[r + "单价（万元）"][i] for j, r in enumerate(("国内", "出口")))
+            cost = sum(volume[j] * t[r + "单位成本（万元）"][i] for j, r in enumerate(("国内", "出口")))
+            profit = (sales - cost - t["期间费用（亿元）"][i]) * (1 - t["所得税率"][i])
+            eps = profit / t["加权平均股数（亿股）"][i]
+            self.assertEqual(sales, t["营业收入（亿元）"][i])
+            self.assertEqual(sales - cost, t["毛利（亿元）"][i])
+            self.assertEqual(profit, t["归母净利润（亿元）"][i])
+            self.assertEqual(eps, t["每股收益（元）"][i])
+            self.assertEqual(price / eps, t["市盈率（倍）"][i])
+
+
+if __name__ == "__main__":
+    unittest.main()
