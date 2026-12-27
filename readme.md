@@ -47,4 +47,4 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/package_skill.py
 ```
 
-打包命令生成 `dist/cn-ib-industry-research-v0.1.0.zip`。只打包发布清单中的文件，检查入口、相对链接、资料模板和压缩包内容。可用 `--out-dir` 指定其他输出目录。已存在的同名不同内容文件不会被覆盖。发布前另做无背景测试，用全新会话验证实际研究与沟通行为。
+打包命令生成 `dist/cn-ib-industry-research-v0.1.0.zip`。只打包发布清单中的文件，检查入口、相对链接、资料模板和压缩包内容。可用 `--out-dir` 指定其他输出目录。已存在的同名不同内容文件不会被覆盖。发布前另做[无背景测试](tests/scenarios.md)，用全新会话验证实际研究与沟通行为。
