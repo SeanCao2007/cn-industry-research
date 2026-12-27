@@ -1,4 +1,4 @@
 interface:
   display_name: "中资投行行业研究"
   short_description: "识别资料缺口、协商取数范围，撰写有据可查的投行行业研究与项目机会分析"
-  default_prompt: "用 $cn-ib-industry-research 准备一份中资投行内部行业研究报告，先列明还缺的资料，和我商定来源及查询范围。"
+  default_prompt: "用 $cn-industry-research 准备一份中资投行内部行业研究报告，先列明还缺的资料，和我商定来源及查询范围。"

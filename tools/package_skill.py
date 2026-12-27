@@ -8,8 +8,8 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "cn-ib-industry-research"
-VERSION = "0.1.0"
+NAME = "cn-industry-research"
+VERSION = "0.2.0"
 SOURCE = ROOT / "skills" / NAME
 # Re-approve the blank template after a deliberate design change.
 FORM_DIGEST = "cbaa4f3aeafd6f4df74ad4daee4eb4d9c9d52b76ea909115652e54f6e387ad09"

@@ -5,7 +5,7 @@ import unittest
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "cn-ib-industry-research"
+SKILL = ROOT / "skills" / "cn-industry-research"
 spec = importlib.util.spec_from_file_location("review_copy", SKILL / "scripts/review_copy.py")
 reviewer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reviewer)

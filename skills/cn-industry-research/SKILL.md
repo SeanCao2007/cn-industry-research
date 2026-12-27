@@ -1,5 +1,5 @@
 ---
-name: cn-ib-industry-research
+name: cn-industry-research
 description: "与用户共同研究，为中资投行内部业务团队筹备、撰写、更新或审阅中文行业研究分享报告。适用于拆解研究问题、列资料需求单、协商研究所与企查查等取数渠道、核实产业链和资本运作、筛选 IPO、A 股赴港、再融资及并购等项目机会。"
 ---
 
