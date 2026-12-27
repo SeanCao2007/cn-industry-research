@@ -40,6 +40,11 @@ class CopyChecks(unittest.TestCase):
         self.assertEqual([m[1] for m in flagged], ["写作痕迹"])
         self.assertFalse(self.check_text("共同持股本身不足以认定共同控制。该笔诉讼仍在审理。"))
 
+    def test_sample_boundary_editing_hints(self):
+        notes = self.check_text("仅凭两年资料，尚无法判断增速是否加快。\n这批资料不能直接外推全国。")
+        self.assertEqual([row[1] for row in notes], ["边界表达", "边界表达"])
+        self.assertFalse(self.check_text("固定样本覆盖20家门店。营业额预计同比增长4%。"))
+
     def test_repeated_tail(self):
         found = self.check_text("甲公司已投产。建议关注行业变化趋势。\n乙公司已签约。建议关注行业变化趋势。")
         self.assertIn("重复段尾", [f[1] for f in found])
