@@ -58,6 +58,10 @@ class CopyChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check_text("  \n")
 
+    def test_event_example_copy(self):
+        example = (SKILL / "references/event-example.md").read_text(encoding="utf-8")
+        self.assertEqual(self.check_text(example.split("## 快评成稿")[1]), [])
+
     def test_ib_example_copy(self):
         example = (SKILL / "references/ib-example.md").read_text(encoding="utf-8")
         self.assertEqual(self.check_text(example.split("## 交给业务读者的成稿示例")[1]), [])

@@ -23,6 +23,8 @@ FILES = (
     "references/collaboration.md",
     "references/corporate-checks.md",
     "references/editorial.md",
+    "references/event-example.md",
+    "references/event.md",
     "references/ib-example.md",
     "references/ib.md",
     "references/intake.md",
