@@ -31,6 +31,8 @@ FILES = (
     "references/report.md",
     "references/review.md",
     "references/sources.md",
+    "references/strategy.md",
+    "references/valuation.md",
     "scripts/review_copy.py",
 )
 
