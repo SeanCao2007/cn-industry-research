@@ -23,6 +23,7 @@ FILES = (
     "assets/request.md",
     "assets/working-papers.md",
     "references/analysis.md",
+    "references/announcement-example.md",
     "references/collaboration.md",
     "references/company-note.md",
     "references/corporate-checks.md",

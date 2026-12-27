@@ -23,6 +23,26 @@ def report_rows(filename):
 
 
 class WorkedReports(unittest.TestCase):
+    def test_announcement_profit_bridge(self):
+        t = report_rows("announcement-example.md")
+        old, new = t["营业收入（亿元）"]
+        rd0, rd1 = t["研发费用（亿元）"]
+        p0, p1 = t["净利润（亿元）"]
+        self.assertEqual((new / old - 1, new / 16 - 1), (D("-.10"), D(".125")))
+        self.assertEqual(p1 - p0, (new - old) * D(".40") - (rd1 - rd0))
+        self.assertTrue(p1 < 0 < p0)
+        self.assertEqual(D(".32") - D(".56"), D("-.24"))
+        self.assertEqual(((4 * D(".58") + D(".76")) / D("4.80")).quantize(D(".001")), D(".642"))
+
+    def test_announcement_ps_and_fx(self):
+        t = report_rows("announcement-example.md")
+        for sales, ps, value, price in zip(t["营业收入（亿元）"], t["市销率假设（倍）"],
+                                           t["股权价值（亿元）"], t["每股测算值（港元）"]):
+            self.assertEqual(sales * ps, value)
+            self.assertEqual((value / 5 / D(".90")).quantize(D(".01")), price)
+        implicit = t["股权价值（亿元）"][0] / t["营业收入（亿元）"][1]
+        self.assertEqual(implicit.quantize(D(".01")), D("2.67"))
+
     def test_quarter_uses_flows_and_weighted_margins(self):
         t = report_rows("quarter-example.md")
         self.assertEqual([sales * m for sales, m in zip(t["营业收入（亿元）"], t["毛利率"])],
