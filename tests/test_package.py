@@ -30,6 +30,13 @@ class RuntimePackage(unittest.TestCase):
                 if p.is_file() and "__pycache__" not in p.parts and not p.name.startswith(".")}
         self.assertEqual(set(pkg.FILES), real)
 
+    def test_unreviewed_form_blocked(self):
+        form = self.source / "assets/data-request.xlsx"
+        with form.open("ab") as f:
+            f.write(b"unreviewed change")
+        with self.assertRaisesRegex(ValueError, "空白版本"):
+            pkg.build(self.source)
+
     def test_missing_guide(self):
         (self.source / "references/intake.md").unlink()
         with self.assertRaises(ValueError):

@@ -1,5 +1,6 @@
 """Build a portable, offline runtime zip from a reviewed set of files."""
 import argparse
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 import re
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "cn-ib-industry-research"
 VERSION = "0.1.0"
 SOURCE = ROOT / "skills" / NAME
+# Re-approve the blank template after a deliberate design change.
+FORM_DIGEST = "cbaa4f3aeafd6f4df74ad4daee4eb4d9c9d52b76ea909115652e54f6e387ad09"
 FILES = (
     "SKILL.md",
     "agents/openai.yaml",
@@ -31,6 +34,8 @@ FILES = (
 
 def check_form(raw):
     """Keep users' working copies out of releases."""
+    if sha256(raw).hexdigest() != FORM_DIGEST:
+        raise ValueError("资料模板与已审阅的空白版本不同，请检查是否混入客户资料")
     with ZipFile(BytesIO(raw)) as book:
         xml = ET.fromstring(book.read("xl/workbook.xml"))
         if [s.get("name") for s in xml.findall(".//{*}sheet")] != ["资料需求", "查询约定", "来源记录"]:
