@@ -26,6 +26,27 @@ def calculation(operation, left, right, output):
 
 
 class NumberReview(unittest.TestCase):
+    def test_growth_and_forecast_revision_use_different_bases(self):
+        p = item(18, "亿元")
+        self.assertFalse(calculation("同比", p, item(16, "亿元"), item(12.5, "%")))
+        self.assertFalse(calculation("预测修订率", p, item(20, "亿元"), item(-10, "%")))
+        self.assertTrue(calculation("预测修订率", p, item(20, "亿元"), item(12.5, "%")))
+        self.assertTrue(calculation("预测修订率", p, item(-20, "亿元"), item(-190, "%")))
+        self.assertFalse(calculation("环比", item(12), item(15), item(-20, "%")))
+        self.assertTrue(calculation("环比", item(12), item("0.0"), item(5, "%")))
+
+    def test_margin_is_percent_and_can_be_negative(self):
+        for sales, margin, gp in [(15, 20, 3), (12, 25, 3), ("12.0", "-5.0", "-0.60")]:
+            self.assertFalse(calculation("毛利额", item(sales, "亿元"), item(margin, "%"), item(gp, "亿元")))
+        self.assertTrue(calculation("毛利额", item(12, "亿元"), item(25, "%"), item(300, "亿元")))
+        self.assertTrue(calculation("毛利额", item(12, "亿元"), item(25, "个百分点"), item(3, "亿元")))
+        self.assertTrue(calculation("毛利额", item(12, "亿元"), item(25, "%"), item(3, "元")))
+
+    def test_price_to_sales(self):
+        self.assertFalse(calculation("市销率", item(43.2, "亿元"), item(18, "亿元"), item(2.4, "倍")))
+        self.assertTrue(calculation("市销率", item(43.2, "亿港元"), item(18, "亿元"), item(2.4, "倍")))
+        self.assertTrue(calculation("市销率", item(43.2, "亿元"), item(-18, "亿元"), item(-2.4, "倍")))
+
     def test_portable_example(self):
         self.assertEqual(checker.check_text(EXAMPLE.read_text(encoding="utf-8")), (4, []))
 

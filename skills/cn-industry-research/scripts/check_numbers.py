@@ -8,7 +8,9 @@ import sys
 
 # Operations refer to named observations only. Interval arithmetic allows for
 # rounding in the source (for example, displayed component totals).
-BINARY = {"差额", "同比", "占比", "相除", "市盈率", "百分点"}
+CHANGES = {"同比", "环比", "预测修订率"}
+MULTIPLES = {"市盈率", "市销率"}
+BINARY = CHANGES | MULTIPLES | {"差额", "占比", "相除", "百分点", "毛利额"}
 OPS = BINARY | {"合计", "乘积"}
 
 
@@ -53,6 +55,9 @@ def fits(interval, records):
 def calc(op, args):
     if op == "合计":
         return tuple(sum(c) for c in zip(*args))
+    if op == "毛利额":
+        revenue, margin = args
+        return calc("乘积", [revenue, tuple(x / 100 for x in margin)])
     if op == "乘积":
         low = high = D(1)
         for pair in args:
@@ -64,10 +69,10 @@ def calc(op, args):
         return a - d, b - c
     if c <= 0 <= d:
         raise ArithmeticError("分母为零或显示区间包含零，需原始精度")
-    if c <= 0 and op in {"同比", "市盈率", "占比"}:
-        raise ArithmeticError("分母非正，不能据此比较增速、份额或市盈率")
+    if c <= 0 and (op in CHANGES or op in MULTIPLES or op == "占比"):
+        raise ArithmeticError("分母非正，不能据此比较增速、修订率、份额或估值倍数")
     ratios = [x / y for x in (a, b) for y in (c, d)]
-    if op == "同比":
+    if op in CHANGES:
         ratios = [(x - 1) * 100 for x in ratios]
     elif op == "占比":
         ratios = [x * 100 for x in ratios]
@@ -116,16 +121,20 @@ def review(data):
         count += 1
         out, *units = [values[k]["unit"] for k in row[1:]]
         same = len(set(units)) == 1
-        valid = {
-            "合计": same and out == units[0],
-            "差额": same and out == units[0],
-            "同比": same and out == "%",
-            "占比": same and out == "%",
-            "百分点": same and units[0] == "%" and out == "个百分点",
-            "市盈率": same and out == "倍",
-        }
+        if op in CHANGES or op == "占比":
+            valid = same and out == "%"
+        elif op in MULTIPLES:
+            valid = same and out == "倍"
+        elif op == "百分点":
+            valid = same and units[0] == "%" and out == "个百分点"
+        elif op == "毛利额":
+            valid = out == units[0] and out not in {"%", "个百分点", "倍"} and units[1] == "%"
+        elif op in {"合计", "差额"}:
+            valid = same and out == units[0]
+        else:
+            valid = True  # Products and quotients require manual unit conversion.
         label = f"{target}（{op}，{'、'.join(inputs)}）"
-        if not valid.get(op, True):
+        if not valid:
             notes.append(f"单位不符　{label}　{units} → {out}")
             continue
         if any(ranges[k] is None for k in row[1:]):
