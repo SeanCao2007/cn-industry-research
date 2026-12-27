@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "cn-industry-research"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SOURCE = ROOT / "skills" / NAME
 # Re-approve the blank template after a deliberate design change.
 FORM_DIGEST = "8991f4dd9fa9036082affbf3a16ae3bba3ee612762a5405cdb56d54dcea21c53"
