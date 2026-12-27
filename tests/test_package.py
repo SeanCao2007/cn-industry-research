@@ -37,6 +37,12 @@ class RuntimePackage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "空白版本"):
             pkg.build(self.source)
 
+    def test_changed_number_example_blocked(self):
+        case = self.source / "assets/numbers-example.json"
+        case.write_text('{"project":"demo"}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "数字样例"):
+            pkg.build(self.source)
+
     def test_missing_guide(self):
         (self.source / "references/intake.md").unlink()
         with self.assertRaises(ValueError):

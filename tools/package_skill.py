@@ -13,6 +13,8 @@ VERSION = "0.2.0"
 SOURCE = ROOT / "skills" / NAME
 # Re-approve the blank template after a deliberate design change.
 FORM_DIGEST = "8991f4dd9fa9036082affbf3a16ae3bba3ee612762a5405cdb56d54dcea21c53"
+# Only the reviewed fictional example belongs in the published archive.
+EXAMPLE_DIGEST = "70bb33d9f62656d3ac47df0f172c463a1e9994d895b61d2b9f995f05de306499"
 FILES = (
     "SKILL.md",
     "agents/openai.yaml",
@@ -82,6 +84,8 @@ def collect(source):
         if name.endswith(".xlsx"):
             check_form(raw)
             continue
+        if name == "assets/numbers-example.json" and sha256(raw).hexdigest() != EXAMPLE_DIGEST:
+            raise ValueError("数字样例与教学版不同，请检查是否混入项目数据")
         text = raw.decode("utf-8")
         if re.search(r"/Users/|/mnt/data/|/private/tmp/|\[TODO:", text):
             raise ValueError(f"存在本地路径或脚手架占位符 {name}")
