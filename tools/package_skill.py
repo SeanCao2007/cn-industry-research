@@ -12,7 +12,7 @@ NAME = "cn-industry-research"
 VERSION = "0.2.0"
 SOURCE = ROOT / "skills" / NAME
 # Re-approve the blank template after a deliberate design change.
-FORM_DIGEST = "cbaa4f3aeafd6f4df74ad4daee4eb4d9c9d52b76ea909115652e54f6e387ad09"
+FORM_DIGEST = "8991f4dd9fa9036082affbf3a16ae3bba3ee612762a5405cdb56d54dcea21c53"
 FILES = (
     "SKILL.md",
     "agents/openai.yaml",
@@ -58,7 +58,7 @@ def check_form(raw):
                 loc = cell.get("r")
                 if cell.find("{*}f") is not None or cell.get("t") == "e":
                     raise ValueError("不应有计算公式或错误值")
-                if re.fullmatch("[A-I]1", loc) or (i == 1 and re.fullmatch("[A-E]([2-9]|1[0-2])", loc)):
+                if re.fullmatch("[A-I]1", loc) or (i == 1 and re.fullmatch("[A-E]([2-9]|1[0-5])", loc)):
                     continue
                 if cell.find("{*}v") is not None or cell.find("{*}is") is not None:
                     raise ValueError(f"资料模板可能填有项目数据，请检查工作表 {i} 的 {loc}")
