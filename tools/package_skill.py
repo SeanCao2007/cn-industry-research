@@ -33,6 +33,7 @@ FILES = (
     "references/ib.md",
     "references/intake.md",
     "references/numbers.md",
+    "references/quarter-example.md",
     "references/report.md",
     "references/review.md",
     "references/sources.md",

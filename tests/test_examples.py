@@ -23,6 +23,33 @@ def report_rows(filename):
 
 
 class WorkedReports(unittest.TestCase):
+    def test_quarter_uses_flows_and_weighted_margins(self):
+        t = report_rows("quarter-example.md")
+        self.assertEqual([sales * m for sales, m in zip(t["营业收入（亿元）"], t["毛利率"])],
+                         t["毛利额（亿元）"])
+        for metric, h1, nine in (("营业收入（亿元）", 28, 40), ("毛利额（亿元）", 5.8, 8.8),
+                                 ("归母净利润（亿元）", 1.8, 2.7)):
+            self.assertEqual(t[metric][2], D(str(nine)) - D(str(h1)))
+        for i in (0, 1):
+            sales = [t[k + "收入（亿元）"][i] for k in ("设备", "服务")]
+            gross = [s * t[k + "毛利率"][i] for s, k in zip(sales, ("设备", "服务"))]
+            self.assertEqual(sum(sales), t["营业收入（亿元）"][i + 1])
+            self.assertEqual(sum(gross), t["毛利额（亿元）"][i + 1])
+        w0, w1 = (s / r for s, r in zip(t["服务收入（亿元）"], t["营业收入（亿元）"][1:]))
+        mix = (w1 - w0) * (t["服务毛利率"][0] - t["设备毛利率"][0])
+        within = (1 - w1) * (t["设备毛利率"][1] - t["设备毛利率"][0])
+        self.assertEqual((mix, within), (D("0.04375"), D("0.00625")))
+        self.assertEqual(mix + within, t["毛利率"][2] - t["毛利率"][1])
+
+    def test_quarter_income_quality_and_slippage(self):
+        t = report_rows("quarter-example.md")
+        past, _, actual = t["归母净利润（亿元）"]
+        self.assertEqual((actual - D(".15")) / past - 1, D("-.0625"))
+        net_per_yuan = t["服务毛利率"][1] * (1 - D(".25"))
+        base = D("2.70") + D("1.00")
+        full, half = base + net_per_yuan, base + net_per_yuan / 2
+        self.assertEqual((full, half, half / full - 1), (4, D("3.85"), D("-.0375")))
+
     def test_full_year_and_first_year(self):
         table = report_rows("event-example.md")
         for i, delta in enumerate(table["乙组配送费占商品净额"]):
