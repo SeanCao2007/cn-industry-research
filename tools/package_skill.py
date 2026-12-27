@@ -24,6 +24,7 @@ FILES = (
     "assets/working-papers.md",
     "references/analysis.md",
     "references/collaboration.md",
+    "references/company-note.md",
     "references/corporate-checks.md",
     "references/editorial.md",
     "references/event-example.md",
