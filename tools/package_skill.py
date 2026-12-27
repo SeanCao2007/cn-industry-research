@@ -9,7 +9,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "cn-industry-research"
-VERSION = "0.3.0"
+DISPLAY_NAME = "行研报告撰写-skill"
+VERSION = "0.3.1"
 SOURCE = ROOT / "skills" / NAME
 # Re-approve the blank template after a deliberate design change.
 FORM_DIGEST = "8991f4dd9fa9036082affbf3a16ae3bba3ee612762a5405cdb56d54dcea21c53"
@@ -104,6 +105,13 @@ def collect(source):
                 links[name].add(linked)
     if not payload["SKILL.md"].decode().startswith(f"---\nname: {NAME}\ndescription: "):
         raise ValueError("Skill 元数据或名称不匹配")
+    if f"# {DISPLAY_NAME}" not in payload["SKILL.md"].decode().splitlines():
+        raise ValueError("Skill 正文标题与发布名称不匹配")
+    interface = payload["agents/openai.yaml"].decode().splitlines()
+    prompt = next((row for row in interface if row.strip().startswith("default_prompt:")), "")
+    tokens = re.findall(r"\$([a-z0-9_-]+)", prompt)
+    if f'  display_name: "{DISPLAY_NAME}"' not in interface or NAME not in tokens:
+        raise ValueError("界面显示名称或调用标识不匹配")
     pending = ["SKILL.md"]
     seen = {"agents/openai.yaml"}
     while pending:
@@ -139,7 +147,7 @@ def main():
     parser.add_argument("--out-dir", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     data = build()
-    dest = args.out_dir / f"{NAME}-v{VERSION}.zip"
+    dest = args.out_dir / f"{DISPLAY_NAME}-v{VERSION}.zip"
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.is_symlink() or (dest.exists() and dest.read_bytes() != data):
         parser.error("目标已存在且内容不同，请更换输出目录或更新版本号")

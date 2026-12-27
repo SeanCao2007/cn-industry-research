@@ -1,4 +1,4 @@
 interface:
-  display_name: "券商行业研究"
+  display_name: "行研报告撰写-skill"
   short_description: "与用户协商取数，拆解景气和盈利，撰写、测算与审阅中文券商研报"
-  default_prompt: "用 $cn-industry-research 和我一起做行业研究。先读已有资料，提出值得检验的判断，再和我商定缺少的底表、来源与查询范围。"
+  default_prompt: "请用 $cn-industry-research 和我一起写行研报告。先读已有材料，找出最值得验证的判断，说明还缺哪些关键数据，外查前和我确认来源与范围。"

@@ -1,10 +1,12 @@
-# 券商行业研究 Skill
+# 行研报告撰写-skill
 
-**v0.3.0**　与用户一起提出研究问题、商定资料来源、核对测算和撰写中文行业研究报告。默认以券商研究所行业研究员的视角工作。只有明确委托时才讨论投行承揽。
+**v0.3.1**　与用户一起提出研究问题、商定资料来源、核对测算和撰写中文行业研究报告。默认以券商研究所行业研究员的视角工作。只有明确委托时才讨论投行承揽。
 
 [进入 Skill](skills/cn-industry-research/SKILL.md)　[查看稿件类型](skills/cn-industry-research/references/report.md)　[打开资料需求表](skills/cn-industry-research/assets/data-request.xlsx)
 
 ## 使用
+
+显示名称为 **行研报告撰写-skill**。为兼容既有配置，安装目录和内部标识仍用 `cn-industry-research`。在支持按标识调用的环境中使用 `$cn-industry-research`。
 
 解压后把完整的 `cn-industry-research/` 目录放入 Agent 所用技能目录。使用仓库源码时，只复制 [skills/cn-industry-research/](skills/cn-industry-research/)。确保 `SKILL.md` 位于该文件夹第一层。以 Codex 为例，目标为 `$CODEX_HOME/skills/cn-industry-research/`，未设置时通常为 `~/.codex/skills/cn-industry-research/`。其他能读文件的 Agent 也可以直接读入口并按相对链接取用资料。
 
@@ -63,4 +65,4 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/package_skill.py
 ```
 
-打包命令生成 `dist/cn-industry-research-v0.3.0.zip`。只打包发布清单中的文件，检查入口、相对链接、资料模板和压缩包内容。可用 `--out-dir` 指定其他输出目录。已存在的同名不同内容文件不会被覆盖。发布前另做[无背景测试](tests/scenarios.md)，用全新会话验证实际研究与沟通行为。见 [v0.3.0 公司点评试用与修正](tests/v0.3.0.md)、[v0.2.0 试用记录](tests/v0.2.0.md)及[投行专项回归](tests/banking.md)。
+打包命令生成 `dist/行研报告撰写-skill-v0.3.1.zip`。只打包发布清单中的文件，检查入口、相对链接、资料模板和压缩包内容。可用 `--out-dir` 指定其他输出目录。已存在的同名不同内容文件不会被覆盖。发布前另做[无背景测试](tests/scenarios.md)，用全新会话验证实际研究与沟通行为。见 [v0.3.0 公司点评试用与修正](tests/v0.3.0.md)、[v0.2.0 试用记录](tests/v0.2.0.md)及[投行专项回归](tests/banking.md)。
