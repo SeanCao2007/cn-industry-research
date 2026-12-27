@@ -21,6 +21,10 @@ RULES = {
     ),
 }
 PATTERNS = [(label, re.compile(pattern, re.I)) for label, pattern in RULES.items()]
+# Opposite descriptions can refer to different metrics or scenarios. Point to
+# both passages for review without choosing which, if either, is incorrect.
+TRAJECTORIES = (("前高后低", "前低后高"), ("前强后弱", "前弱后强"),
+                ("先升后降", "先降后升"), ("先涨后跌", "先跌后涨"))
 PARTS = re.compile(r"word/(?:document|footnotes|endnotes|header\d+|footer\d+|comments)\.xml$")
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MAX_BYTES = 32 * 1024 * 1024
@@ -59,6 +63,7 @@ def read_blocks(path):
 
 def review(path):
     tails = defaultdict(list)
+    locations = {phrase: [] for pair in TRAJECTORIES for phrase in pair}
     readable = 0
     for loc, text, flag in read_blocks(path):
         if flag:
@@ -68,6 +73,9 @@ def review(path):
         if not line:
             continue
         readable += 1
+        for phrase, seen in locations.items():
+            if phrase in line and len(seen) < 3:
+                seen.append(loc)
         for name, pattern in PATTERNS:
             for match in pattern.finditer(line):
                 yield loc, name, match.group()
@@ -77,6 +85,10 @@ def review(path):
             tails[tail].append(loc)
     if not readable:
         raise ValueError("没有读到可检查的文字，请检查图片或文件格式")
+    for left, right in TRAJECTORIES:
+        if locations[left] and locations[right]:
+            where = " / ".join("、".join(locations[key]) for key in (left, right))
+            yield where, "节奏对照", f"{left} / {right}，核对对象、期间和情景"
     for text, locs in tails.items():
         if len(locs) >= 2:
             yield " / ".join(locs), "重复段尾", text[:40]

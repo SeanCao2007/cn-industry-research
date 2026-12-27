@@ -49,6 +49,32 @@ class CopyChecks(unittest.TestCase):
         found = self.check_text("甲公司已投产。建议关注行业变化趋势。\n乙公司已签约。建议关注行业变化趋势。")
         self.assertIn("重复段尾", [f[1] for f in found])
 
+    def test_opposite_timing_points_to_both_passages(self):
+        found = self.check_text("全年销售前高后低。\n\n**销售前低后高**，下半年交付。")
+        self.assertEqual(len(found), 1)
+        where, kind, hint = found[0]
+        self.assertEqual((where, kind), ("行 1 / 行 3", "节奏对照"))
+        self.assertIn("前高后低", hint)
+        self.assertIn("前低后高", hint)
+        self.assertEqual(self.check_text("全年前高后低。\n销量前高后低。"), [])
+
+    def test_opposite_timing_inside_word_table(self):
+        path = self.doc.with_suffix(".docx")
+        xml = (f'<w:document xmlns:w="{reviewer.WORD[1:-1]}">'
+               '<w:p><w:r><w:t>先升后降</w:t></w:r></w:p><w:tbl><w:tr><w:tc>'
+               '<w:p><w:r><w:t>先降</w:t></w:r><w:r><w:t>后升</w:t></w:r></w:p>'
+               '</w:tc></w:tr></w:tbl></w:document>')
+        with ZipFile(path, "w") as f:
+            f.writestr("word/document.xml", xml)
+        matches = list(reviewer.review(path))
+        self.assertEqual(matches[0][:2], ("document 段 1 / document 段 2", "节奏对照"))
+
+    def test_company_notes_copy(self):
+        for filename in ("quarter-example.md", "announcement-example.md"):
+            with self.subTest(filename=filename):
+                sample = (SKILL / "references" / filename).read_text(encoding="utf-8")
+                self.assertEqual(self.check_text(sample.split("## 成稿")[1]), [])
+
     def test_word_parts(self):
         p = self.doc.with_suffix(".docx")
         ns = reviewer.WORD[1:-1]
