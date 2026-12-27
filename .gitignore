@@ -1,0 +1,14 @@
+# 本地工具与构建产物
+.DS_Store
+__pycache__/
+*.py[cod]
+~$*
+*.inspect.ndjson
+/dist/
+
+# 项目材料在仓库外处理。本地草稿与授权记录不进版本库。
+/work/
+/private/
+/data/
+.env
+.env.*
